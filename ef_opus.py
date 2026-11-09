@@ -149,16 +149,21 @@ def evaluate_multiple_samples(input_file, bitrate, timestamps, duration=10,
 
 
 def calculate_target_mos(target_mos, current_bitrate):
-    if current_bitrate <= 48:
-        return target_mos + 0.04
-    if current_bitrate <= 56:
-        return target_mos + 0.02
-    if current_bitrate <= 64:
-        return target_mos + 0.01
-    if current_bitrate >= 128:
-        return target_mos - 0.02
-    if current_bitrate >= 96:
-        return target_mos - 0.01
+    if current_bitrate <= 16: return 5 if(target_mos + 0.09)>=5 else target_mos + 0.09
+    if current_bitrate <= 24: return 5 if(target_mos + 0.08)>=5 else target_mos + 0.08
+    if current_bitrate <= 32: return 5 if(target_mos + 0.07)>=5 else target_mos + 0.07
+    if current_bitrate <= 40: return 5 if(target_mos + 0.06)>=5 else target_mos + 0.06
+    if current_bitrate <= 48: return target_mos + 0.04
+    if current_bitrate <= 56: return target_mos + 0.02
+    if current_bitrate <= 64: return target_mos + 0.01
+    if current_bitrate <= 72: return target_mos + 0.005
+    if current_bitrate <= 80: return target_mos + 0.0025
+    if current_bitrate <= 88: return target_mos + 0.00125
+    if current_bitrate >= 128: return target_mos - 0.02
+    if current_bitrate >= 120: return target_mos - 0.0175
+    if current_bitrate >= 112: return target_mos - 0.0150
+    if current_bitrate >= 104: return target_mos - 0.0125
+    if current_bitrate >= 96: return target_mos - 0.01
     return target_mos
 
 
