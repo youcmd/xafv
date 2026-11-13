@@ -196,7 +196,7 @@ def find_optimal_bitrate(
         f"Samples: {len(timestamps)}"
     )
 
-    results, min_scores, bitrates = {}, {}, {}
+    results, min_scores, bitrates, final_scores = {}, {}, {}, {}
     cache_dir = f"temp_refs_{os.getpid()}"
     os.makedirs(cache_dir, exist_ok=True)
 
@@ -228,6 +228,7 @@ def find_optimal_bitrate(
                 results[bitrate] = metrics["mean_score"]
                 min_scores[bitrate] = metrics["lowest_min_score"]
                 bitrates[bitrate] = metrics["mean_kbps"]
+                final_scores[bitrate] = metrics["mean_final"]
 
                 print(
                     f"Mean: {metrics['mean_score']:.4f} | "
@@ -236,13 +237,15 @@ def find_optimal_bitrate(
                     f"final: {metrics['mean_final']:.4f}"
                 )
 
-            return results[bitrate], min_scores[bitrate]
+            return results[bitrate], final_scores[bitrate]
 
         def passes(bitrate):
-            mean_score, _ = evaluate(bitrate)
+            mean_score, final_score = evaluate(bitrate)
+            round_mean_score = round(final_score, 2)
+            final_target = 4.74 if bitrate <= 96 else 4.72
             return mean_score >= calculate_target_mos(
                 target_mos, bitrates[bitrate]
-            )
+            ) and round_mean_score >= final_target
 
         def interpolate_bitrate(b1, b2):
             """Estimate the target crossing between a failing and passing bitrate."""
