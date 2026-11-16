@@ -50,23 +50,40 @@ def extract_multiple_samples(input_file, num_samples=4, duration=10,
     return np.linspace(0, total_duration - duration, num_samples).tolist()
 
 
+# def _extract_reference(args):
+#     i, timestamp, input_file, duration, cache_dir = args
+#     ref_sample = os.path.join(cache_dir, f"ref_{i}.wav")
+
+#     subprocess.run([
+#         "ffmpeg", "-y",
+#         "-ss", str(timestamp),
+#         "-i", input_file,
+#         "-t", str(duration),
+#         "-vn", "-sn", "-dn",
+#         "-af", "aresample=48000:resampler=soxr:cutoff=1:precision=33:dither_method=none:osf=flt",
+#         "-map_metadata", "-1",
+#         "-map_metadata:s:a", "-1",
+#         "-fflags", "+bitexact",
+#         "-flags:a", "+bitexact",
+#         "-c:a", "pcm_f32le",
+#         ref_sample
+#     ], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
+
+#     return ref_sample
 def _extract_reference(args):
     i, timestamp, input_file, duration, cache_dir = args
     ref_sample = os.path.join(cache_dir, f"ref_{i}.wav")
 
     subprocess.run([
-        "ffmpeg", "-y",
-        "-ss", str(timestamp),
-        "-i", input_file,
-        "-t", str(duration),
-        "-vn", "-sn", "-dn",
-        "-af", "aresample=48000:resampler=soxr:cutoff=1:precision=33:dither_method=none:osf=flt",
-        "-map_metadata", "-1",
-        "-map_metadata:s:a", "-1",
-        "-fflags", "+bitexact",
-        "-flags:a", "+bitexact",
-        "-c:a", "pcm_f32le",
-        ref_sample
+        "sox", "-t", "sndfile",
+        input_file,
+        "-D",
+        "-b", "32",
+        "-e", "floating-point",
+        ref_sample,
+        "trim", str(timestamp), str(duration),
+        "rate", "-v", "48000",
+        "gain", "-n", "-0.0087"
     ], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
 
     return ref_sample
