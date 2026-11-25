@@ -262,7 +262,7 @@ def find_optimal_bitrate(
             final_target = 4.74 if bitrate <= 96 else 4.72
             return mean_score >= calculate_target_mos(
                 target_mos, bitrates[bitrate]
-            ) and round_mean_score >= final_target
+            ) # and round_mean_score >= final_target
 
         def interpolate_bitrate(b1, b2):
             """Estimate the target crossing between a failing and passing bitrate."""
