@@ -4,7 +4,7 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 XOMPARE_SCRIPT = "/content/py/xompare.py"
-MAX_WORKERS = 6
+MAX_WORKERS = 1
 
 
 def run(cmd):
